@@ -33,12 +33,10 @@ steps:
   inputs:
     SourceFolder: '$(System.DefaultWorking Directory)'
     Contents: '**/target/*.jar'
-    TargetFolder: '$(Build. ArtifactStagingDirectory)''
-
-#Publish Artifact
-
+    TargetFolder: '$(Build. ArtifactStagingDirectory)'
+# Publish Artifacts
 - task: PublishBuildArtifacts@1
   inputs:
-    PathtoPublish: '$(Build.ArtifactStaging Directory)'
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
     ArtifactName: 'JavaArtifact'
     publishLocation: 'Container'
